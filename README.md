@@ -39,9 +39,21 @@ slide, avoid obstacles and collect coins and gems.
 
 Mouse drags also act as swipes in the Editor.
 
-### Build for Android
+### Build an APK
 
-**File → Build Profiles** (or Build Settings) → Android → **Switch Platform** → **Build**. JungleRunner is scene 0.
+**In Unity:** **Wild Run → Build Android APK** writes `Builds/Android/WildRun.apk` (signed with Unity's debug key:
+fine for installing on your own phone, not for the Play Store).
+
+**Without installing Unity (GitHub Actions):** `.github/workflows/android-apk.yml` builds the APK on GitHub's servers.
+1. Add three repository secrets (Settings → Secrets and variables → Actions): `UNITY_EMAIL`, `UNITY_PASSWORD` and
+   `UNITY_LICENSE` (the contents of `Unity_lic.ulf` from a machine where Unity Hub is signed in; paths are listed at
+   the top of the workflow). A free Unity Personal licence works.
+2. Actions → **Android APK** → **Run workflow** (it also runs on every push that touches the project).
+3. Download the **WildRun-apk** artifact from the finished run, unzip it, copy `WildRun.apk` to the phone and
+   install it (allow "Install unknown apps" for your file manager or browser).
+
+The same workflow runs the logic tests and the Unity EditMode + PlayMode tests.
+
 Change the package name (`com.wildrungames.wildrun`) and create a release keystore before publishing.
 
 ## Gameplay (Milestone 1)
